@@ -49,7 +49,12 @@ The furniture's **Display Name** when in the player's hand.
 Will come in a future update. Used for multi-block furniture.
 #### custommodeldata:
 Value of `custom_model_data` from the resource pack. Make sure it is equal to it, as otherwise it might break and look like other furniture.
-#### chair
+#### chair:
 Whether the furniture piece is a chair (players can sit on it).
 * #### enabled:
+    * set to true if the furniture is a chair, and to false if it's not. **Make sure to disable if you are not using GSit!!!**
+* #### yoffset:
+    * the Vertical Offset of the chair.
+#### commands:
+The list of commands to be executed on click.
    
