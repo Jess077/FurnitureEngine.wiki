@@ -5,5 +5,5 @@ Due to not having a Support Server as of yet, if you have any more questions mak
 ### Getting Started
 Once you got the Plugin and it's (optional) dependencies installed, first thing you would of course want to do is check the config file and it's commands.
 * [Creating Furniture]()
-* [Commands & Permissions]()
+* [Commands & Permissions](https://github.com/Mira047/FurnitureEngine/wiki/Commands-&-Permissions)
 
