@@ -1,7 +1,7 @@
 # Home
 Welcome to the **FurnitureEngine** Wiki. Here you can learn how to use the plugin, if you don't know how.
 
-Due to not having a Support Server as of yet, if you have any more questions make sure to ask me (The Dev) on Discord: **Mira#0003**
+You can also hop on our [Discord Support Server](https://discord.gg/vHrWpRNFrg).
 ### What is FurnitureEngine
 FurnitureEngine is a plugin for Minecraft: Java Edition. It allows you to easily make and customize furniture for your server.
 
