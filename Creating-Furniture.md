@@ -62,5 +62,12 @@ Whether the furniture piece is a chair (players can sit on it).
 #### full-rotate
 if true, the furniture will rotate in 8 directions. If false, the furniture will rotate in only 4 directions.
 #### commands:
-The list of commands to be executed on click.
+Contains the list of commands to be executed on right click.
+* ##### Command Variables:
+Commands have variables that can be used:
+
+`<player>` - Gets the name of the player executing the command.
+
+* ##### Executing commands as OP and Console:
+By putting [op] in front of a command it will get executed as OP, and by putting [c] in front of a command it will get executed by the Console.
    
