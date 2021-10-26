@@ -64,10 +64,10 @@ if true, the furniture will rotate in 8 directions. If false, the furniture will
 #### commands:
 Contains the list of commands to be executed on right click.
 * ##### Command Variables:
-Commands have variables that can be used:
+    * Commands have a few variables that can be used: (with more soon to come!)
 
 `<player>` - Gets the name of the player executing the command.
 
 * ##### Executing commands as OP and Console:
-By putting [op] in front of a command it will get executed as OP, and by putting [c] in front of a command it will get executed by the Console.
+    * By putting [op] in front of a command it will get executed as OP, and by putting [c] in front of a command it will get executed by the Console.
    
