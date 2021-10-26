@@ -39,6 +39,7 @@ The next part in adding your own furniture is adding it to the config file:
     chair:
       enabled: <true/false>
       yoffset: <value>
+    full-rotate: <true/false>
     commands: 
       - `<example1>`
       - `<example2>`
@@ -58,6 +59,8 @@ Whether the furniture piece is a chair (players can sit on it).
     * set to true if the furniture is a chair, and to false if it's not. **Make sure to disable if you are not using GSit!!!**
 * #### yoffset:
     * the Vertical Offset of the chair.
+#### full-rotate
+if true, the furniture will rotate in 8 directions. If false, the furniture will rotate in only 4 directions.
 #### commands:
 The list of commands to be executed on click.
    
