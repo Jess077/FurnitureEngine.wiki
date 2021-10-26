@@ -1,4 +1,3 @@
-# Home
 Welcome to the **FurnitureEngine** Wiki. Here you can learn how to use the plugin, if you don't know how.
 
 You can also hop on our [Discord Support Server](https://discord.gg/vHrWpRNFrg).
