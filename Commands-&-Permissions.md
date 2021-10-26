@@ -1,4 +1,3 @@
-# Commands & Permissions
 ### Plugin Commands
 The Plugin has only a single command: `furnitureengine / fe`. This command has sub-commands which are as easy as they seem:
 * `/fe reload` - Reloads the Plugin's Config File.
