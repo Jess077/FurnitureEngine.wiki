@@ -1,6 +1,7 @@
-# Creating Furniture
-### Part 1: Model & Resource Pack
-> Note: This guide won't focus on resource pack or model making. For that please look at a tutorial.
+### Part 1: The Furniture Model
+> Coming soon!
+### Part 2: The Resource Pack
+> Note: This guide won't go too much into detail on resource pack making. For that please look at a tutorial.
 
 Once you have a model, the model must be added onto the Resource Pack.
 For a start, create a new file: `assets/minecraft/models/item/oak_planks.json` (Or open if you have an existing file).
@@ -21,10 +22,12 @@ FurnitureEngine uses CustomModelData, and as such, it has to be added after the 
         }
 ]
 ```
-> Note 2: Please watch a tutorial explaining Custom Model Data if you have any questions.
+
+The model will be your model and it's folder. you can also do for example: `"model": "anotherfolder"tutorial/gray_concrete_table"` if you want to have the furniture in another folder other than `minecraft`.
+> Note 2: Please, once more, watch a tutorial explaining Custom Model Data if you have any questions.
 
 The "custom_model_data" value is a number that is used for defining the furniture in the config file.
-### Part 2: The Config File
+### Part 3: The Config File
 The next part in adding your own furniture is adding it to the config file:
 ```yml
 <id>:
