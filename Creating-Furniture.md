@@ -23,7 +23,7 @@ FurnitureEngine uses CustomModelData, and as such, it has to be added after the 
 ]
 ```
 
-The model will be your model and it's folder. you can also do for example: `"model": "anotherfolder"tutorial/gray_concrete_table"` if you want to have the furniture in another folder other than `minecraft`.
+The model will be your model and it's folder. you can also do: `"model": "anotherfolder:tutorial/gray_concrete_table"` if you want to have the furniture in another folder other than `minecraft`.
 > Note 2: Please, once more, watch a tutorial explaining Custom Model Data if you have any questions.
 
 The "custom_model_data" value is a number that is used for defining the furniture in the config file.
