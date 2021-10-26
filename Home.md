@@ -9,4 +9,7 @@ FurnitureEngine uses Item Frames instead of Armor Stands, reducing lag caused by
 Once you got the Plugin and it's (optional) dependencies installed, first thing you would of course want to do is check the config file and it's commands.
 * [Creating Furniture](https://github.com/Mira047/FurnitureEngine/wiki/Creating-Furniture)
 * [Commands & Permissions](https://github.com/Mira047/FurnitureEngine/wiki/Commands-&-Permissions)
+### If You Are A Plugin Developer
+We have a category for you:
+* [Hooking Into FurnitureEngine](https://github.com/Mira047/FurnitureEngine/wiki/Hooking-into-FurnitureEngine)
 
