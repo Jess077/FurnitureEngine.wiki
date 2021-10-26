@@ -46,7 +46,7 @@ The next part in adding your own furniture is adding it to the config file:
 ```
 Here are all parts of it explained:
 #### id:
-title of the furniture. It is used in the `/fe give` command and in code. Please do not leave spaces.
+NameSpaced ID of the furniture. It is used in the `/fe give` command and in code. Please do not leave spaces.
 #### display:
 The furniture's **Display Name** when in the player's hand.
 #### width, length, and height:
