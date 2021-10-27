@@ -1,6 +1,6 @@
-### Part 1: The Furniture Model
+# Part 1: The Furniture Model
 > Coming soon!
-### Part 2: The Resource Pack
+# Part 2: The Resource Pack
 > Note: This guide won't go too much into detail on resource pack making. For that please look at a tutorial.
 
 Once you have a model, the model must be added onto the Resource Pack.
@@ -27,7 +27,7 @@ The model will be your model and it's folder. you can also do: `"model": "anothe
 > Note 2: Please, once more, watch a tutorial explaining Custom Model Data if you have any questions.
 
 The "custom_model_data" value is a number that is used for defining the furniture in the config file.
-### Part 3: The Config File
+# Part 3: The Config File
 The next part in adding your own furniture is adding it to the config file:
 ```yml
 <id>:
@@ -40,9 +40,12 @@ The next part in adding your own furniture is adding it to the config file:
       enabled: <true/false>
       yoffset: <value>
     full-rotate: <true/false>
-    commands: 
-      - `<example1>`
-      - `<example2>`
+    commands:
+      right-click:
+         - "example1"
+      block-place:
+         - "example2"
+      block-break: {}
 ```
 Here are all parts of it explained:
 #### id:
@@ -61,13 +64,28 @@ Whether the furniture piece is a chair (players can sit on it).
     * the Vertical Offset of the chair.
 #### full-rotate
 if true, the furniture will rotate in 8 directions. If false, the furniture will rotate in only 4 directions.
-#### commands:
-Contains the list of commands to be executed on right click.
-* ##### Command Variables:
-    * Commands have a few variables that can be used: (with more soon to come!)
+## Commands:
+Commands are an important feature. It allows you to execute commands when an action happens.
+#### Command Types:
+You can execute commands on:
+* Right Click, using `right-click:`
+* Furniture Place, using `block-place:`
+* Furniture Break, using `block-break:`
+#### Command Variables
+Command Variables, also known as Command Placeholders are placeholders you can use in your command.
 
-`<player>` - Gets the name of the player executing the command.
+The placeholders we have are:
+<player> - Gets the name of the player that executed the interaction.
+#### Executing as OP or Console
+One important aspect of commands is executing as OP or The Console.
+* To execute as OP, put `[op]` in the front of your command.
+* To execute as Console, put `[c]` in front of your command. 
 
-* ##### Executing commands as OP and Console:
-    * By putting [op] in front of a command it will get executed as OP, and by putting [c] in front of a command it will get executed by the Console.
+> Note: Since it is a list, if you want to not execute any commands you can keep it empty by putting `{}`
+
+Example:
+```yml
+    commands:
+      right-click: {}
+```
    
