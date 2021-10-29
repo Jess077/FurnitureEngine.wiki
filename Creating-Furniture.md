@@ -75,7 +75,7 @@ You can execute commands on:
 Command Variables, also known as Command Placeholders are placeholders you can use in your command.
 
 The placeholders we have are:
-* <player> - Gets the name of the player that executed the interaction.
+* `<player>` - Gets the name of the player that executed the interaction.
 #### Executing as OP or Console
 One important aspect of commands is executing as OP or The Console.
 * To execute as OP, put `[op]` in the front of your command.
