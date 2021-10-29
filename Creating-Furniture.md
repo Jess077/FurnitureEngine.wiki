@@ -48,21 +48,33 @@ The next part in adding your own furniture is adding it to the config file:
       block-break: {}
 ```
 Here are all parts of it explained:
-#### id:
-NameSpaced ID of the furniture. It is used in the `/fe give` command and in code. Please do not leave spaces.
-#### display:
-The furniture's **Display Name** when in the player's hand.
-#### width, length, and height:
-Will come in a future update. Used for multi-block furniture.
-#### custommodeldata:
-Value of `custom_model_data` from the resource pack. Make sure it is equal to it, as otherwise it might break and look like other furniture.
-#### chair:
+## id:
+NameSpaced Identifiers of the furniture. It is used in the `/fe give` command and in the plugin. Please do not leave spaces.
+## display:
+The Display Name of the furniture. Is only used at the items.
+## width, length, and height:
+The Width, Length and Height are used for multi-block hitboxes.
+### Width:
+The size of furniture in the front and back.
+### Length:
+The size of furniture on the sides.
+### Height:
+The vertical size of furniture.
+#### Custom Functions:
+* Props:
+    * You can set the Height to 0 to create props, which is basically decorative furniture with no hitboxes. Cannot be broken but picked up with `shift + right click`.
+* Reverse Position: `(Coming soon!)`
+    * You can set the Height to negative to put item frames on the bottom (instead of on the top) of it's support block. (Not implemented in the latest release).
+> Note: Sizes have not been implemented. besides the custom height functions, nothing else works.
+## custommodeldata:
+Value of `custom_model_data` from the Resource Pack.
+## chair:
 Whether the furniture piece is a chair (players can sit on it).
-* #### enabled:
+* ### enabled:
     * set to true if the furniture is a chair, and to false if it's not. **Make sure to disable if you are not using GSit!!!**
-* #### yoffset:
+* ### yoffset:
     * the Vertical Offset of the chair.
-#### full-rotate
+## full-rotate
 if true, the furniture will rotate in 8 directions. If false, the furniture will rotate in only 4 directions.
 ## Commands:
 Commands are an important feature. It allows you to execute commands when an action happens.
