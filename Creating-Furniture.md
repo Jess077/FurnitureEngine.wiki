@@ -32,6 +32,9 @@ The next part in adding your own furniture is adding it to the config file:
 ```yml
 <id>:
     display: '<name>'
+    lore:
+       - "line1"
+       - "line2"​
     width: 1 # Do not edit
     length: 1 # Do not edit
     height: 1 # Do not edit
@@ -46,12 +49,15 @@ The next part in adding your own furniture is adding it to the config file:
       block-place:
          - "example2"
       block-break: {}
+    conditions: {}
 ```
 Here are all parts of it explained:
 ## id:
 NameSpaced Identifiers of the furniture. It is used in the `/fe give` command and in the plugin. Please do not leave spaces.
 ## display:
 The Display Name of the furniture. Is only used at the items.
+## Lore (Optional)
+Lore (Description) of the Furniture. It supports Hex Color Codes.
 ## width, length, and height:
 The Width, Length and Height are used for multi-block hitboxes.
 ### Width:
@@ -72,11 +78,11 @@ Value of `custom_model_data` from the Resource Pack.
 Whether the furniture piece is a chair (players can sit on it).
 * ### enabled:
     * set to true if the furniture is a chair, and to false if it's not. **Make sure to disable if you are not using GSit!!!**
-* ### yoffset:
+* ### yoffset: (Optional)
     * the Vertical Offset of the chair.
 ## full-rotate
 if true, the furniture will rotate in 8 directions. If false, the furniture will rotate in only 4 directions.
-## Commands:
+## Commands: (Optional)
 Commands are an important feature. It allows you to execute commands when an action happens.
 #### Command Types:
 You can execute commands on:
@@ -85,6 +91,8 @@ You can execute commands on:
 * Furniture Break, using `block-break:`
 #### Command Variables
 Command Variables, also known as Command Placeholders are placeholders you can use in your command.
+## Conditions: (Optional)
+Conditions that must be met to complete an action. Read [Conditions](https://github.com/Mira047/FurnitureEngine/wiki/Conditions) page for more info!
 
 The placeholders we have are:
 * `<player>` - Gets the name of the player that executed the interaction.
