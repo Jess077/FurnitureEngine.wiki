@@ -153,3 +153,8 @@ data:
 ```
 
 It is important to note that developers can create their own functions.
+
+## Colorable Furniture
+Looking for colorable furniture? Well, you can do that too! Simply set the type of the furniture to `TIPPED_ARROW`, and it will support custom hex colors. It's that simple!
+
+In addition, you can use the `/fe paint` command to paint the furniture. This command will only work if the furniture is colorable.
