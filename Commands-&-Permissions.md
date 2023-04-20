@@ -1,13 +1,14 @@
 ### Plugin Commands
-The Plugin has only a single command: `furnitureengine / fe`. This command has sub-commands which are as easy as they seem:
-* `/fe reload` - Reloads the Plugin's Config File.
-* `/fe give` - Allows you to get yourself furniture.
-### Plugin Permissions
-Permissions are also simple and straight forward:
-* `furnitureengine.placeblock` - Lets you place furniture.
-* `furnitureengine.breakblock` - Lets you break furniture.
-* `furnitureengine.admin` - Admin Permission. Gives access to `/fe`.
-### WorldGuard Support
-Did you know: The Plugin has WorldGuard support.
+The plugin has a single primary command (furnitureengine / fe / feg), with multiple subcommands. The subcommands are listed below.
+* `/fe reload` - Reloads the plugin's configuration.
+* `/fe give <player> <furniture> <OPTIONAL:amount>` - Gives the specified player the specified furniture.
+* `/fe get <furniture> <OPTIONAL:amount>` - Gives you the specified furniture.
+* `/fe paint <hex color>` - Paints the item in your hand with the specified color. Keep in mind that this only works on furniture of the TIPPED_ARROW type.
 
-If you are using it, FurnitureEngine will check the flags and you won't be able to place or break furniture if you cannot build or break blocks in that area.
+### Plugin Permissions
+There is a single straightforward permission node for the plugin:
+* `furnitureengine.admin` - Allows the player to use the `/fe` command.
+
+### Plugin Configuration
+Here is a list of all the configuration options for the plugin:
+* checkForUpdates - Whether or not the plugin should check for updates on startup. `(Default: true)`
