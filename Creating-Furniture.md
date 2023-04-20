@@ -1,111 +1,155 @@
-# Part 1: The Furniture Model
-> Coming soon!
-# Part 2: The Resource Pack
-> Note: This guide won't go too much into detail on resource pack making. For that please look at a tutorial.
+> Note: this page only contains information about the configuration file, and not how to model or how to add custom furniture to the resource pack.
 
-Once you have a model, the model must be added onto the Resource Pack.
-For a start, create a new file: `assets/minecraft/models/item/oak_planks.json` (Or open if you have an existing file).
-
-The file must contain the following text, as to not mess with the default Oak Planks model.
-```json
-{
-    "parent": "minecraft:block/oak_planks",
-```
-FurnitureEngine uses CustomModelData, and as such, it has to be added after the `parent`. For example:
-```json
-"overrides": [
-        {
-            "predicate": {
-                "custom_model_data": 1
-            },
-            "model": "tutorial/gray_concrete_table"
-        }
-]
-```
-
-The model will be your model and it's folder. you can also do: `"model": "anotherfolder:tutorial/gray_concrete_table"` if you want to have the furniture in another folder other than `minecraft`.
-> Note 2: Please, once more, watch a tutorial explaining Custom Model Data if you have any questions.
-
-The "custom_model_data" value is a number that is used for defining the furniture in the config file.
-# Part 3: The Config File
-The next part in adding your own furniture is adding it to the config file:
-```yml
+## Furniture (The Basics)
+The most generic format of furniture is as follows:
+```yaml
 <id>:
-    display: '<name>'
-    lore:
-       - "line1"
-       - "line2"​
-    width: 1 # Do not edit
-    length: 1 # Do not edit
-    height: 1 # Do not edit
-    custommodeldata: <value>
-    chair:
-      enabled: <true/false>
-      yoffset: <value>
-    full-rotate: <true/false>
-    commands:
-      right-click:
-         - "example1"
-      block-place:
-         - "example2"
-      block-break: {}
-    conditions: {}
+    item: <item>
+    model_data: <model data>
+    display: <display name>
+    lore: 
+        - <lore line 1>
+        - <lore line 2>
+        - <lore line 3>
+    rotation: <4/8>
 ```
-Here are all parts of it explained:
-## id:
-NameSpaced Identifiers of the furniture. It is used in the `/fe give` command and in the plugin. Please do not leave spaces.
-## display:
-The Display Name of the furniture. Is only used at the items.
-## Lore (Optional)
-Lore (Description) of the Furniture. It supports Hex Color Codes.
-## width, length, and height:
-The Width, Length and Height are used for multi-block hitboxes.
-### Width:
-The size of furniture in the front and back.
-### Length:
-The size of furniture on the sides.
-### Height:
-The vertical size of furniture.
-#### Custom Functions:
-* Props:
-    * You can set the Height to 0 to create props, which is basically decorative furniture with no hitboxes. Cannot be broken but picked up with `shift + right click`.
-* Reverse Position: `(Coming soon!)`
-    * You can set the Height to negative to put item frames on the bottom (instead of on the top) of it's support block. (Not implemented in the latest release).
-> Note: Sizes have not been implemented. besides the custom height functions, nothing else works.
-## custommodeldata:
-Value of `custom_model_data` from the Resource Pack.
-## chair:
-Whether the furniture piece is a chair (players can sit on it).
-* ### enabled:
-    * set to true if the furniture is a chair, and to false if it's not. **Make sure to disable if you are not using GSit!!!**
-* ### yoffset: (Optional)
-    * the Vertical Offset of the chair.
-## full-rotate
-if true, the furniture will rotate in 8 directions. If false, the furniture will rotate in only 4 directions.
-## Commands: (Optional)
-Commands are an important feature. It allows you to execute commands when an action happens.
-#### Command Types:
-You can execute commands on:
-* Right Click, using `right-click:`
-* Furniture Place, using `block-place:`
-* Furniture Break, using `block-break:`
-#### Command Variables
-Command Variables, also known as Command Placeholders are placeholders you can use in your command.
-## Conditions: (Optional)
-Conditions that must be met to complete an action. Read [Conditions](https://github.com/Mira047/FurnitureEngine/wiki/Conditions) page for more info!
 
-The placeholders we have are:
-* `<player>` - Gets the name of the player that executed the interaction.
-#### Executing as OP or Console
-One important aspect of commands is executing as OP or The Console.
-* To execute as OP, put `[op]` in the front of your command.
-* To execute as Console, put `[c]` in front of your command. 
+`<id>` - Represents the unique identifier of the furniture asset.
 
-> Note: Since it is a list, if you want to not execute any commands you can keep it empty by putting `{}`
+`item` - Represents the type of item that the furniture will be. This can be any item that is supported by Minecraft. They can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
 
-Example:
-```yml
-    commands:
-      right-click: {}
+`model_data` - Represents the custom model data of the item. This is used in concordance with the resource pack to determine what model to use for the item. This can be any positive non-zero integer.
+
+`display (optional)` - Represents the display name of the item. This can be any string. This supports vanilla color codes using the `&` tag, but also supports hex colors using the `&#` tag. If this is not specified, the display name will be that of the default item name.
+
+`lore (optional)` - Represents the lore of the item. This can be any string. This supports vanilla color codes using the `&` tag, but also supports hex colors using the `&#` tag. If this is not specified, the lore will be that of the default item lore.
+
+`rotation (optional)` - Represents the possible rotations of the furniture. This can be either 4 sides or 8 sides. If this is not specified, this will default to 4 sides.
+
+## Furniture (Advanced)
+The most advanced format of furniture is as follows:
+```yaml
+<id>:
+    item: <item>
+    model_data: <model data>
+    display: <display name>
+    lore: 
+        - <lore line 1>
+        - <lore line 2>
+        - <lore line 3>
+    rotation: <4/8>
+
+    # The following are what we call "submodels". These are used to create multi-block furniture.
+    submodels:
+        - offset:
+            x: <offset x>
+            y: <offset y>
+            z: <offset z>
+        model_data: <submodel model data>
+        - offset:
+            x: <offset x>
+            y: <offset y>
+            z: <offset z>
+        model_data: <submodel model data>
+
+    # The following are what we call "overrides". These are used in the case you want to override the item that is placed when the furniture is placed, but also the item that is dropped when the furniture is broken.
+    overrides:
+        block-item:
+            item: <item>
+            model_data: <model data>
+            display: <display name>
+            lore: 
+                - <lore line 1>
+                - <lore line 2>
+                - <lore line 3>
+        
+        drop-item:
+            item: <item>
+            model_data: <model data>
+            display: <display name>
+            lore: 
+                - <lore line 1>
+                - <lore line 2>
+                - <lore line 3>
+
+
+    # The following are what we call "functions". You can define different actions that will be executed when the furniture is placed, broken, or interacted with.
+    functions:
+        RIGHT_CLICK:
+            - type: <type>
+              data...: <data> # This is dependent on the type of function you are using.
 ```
-   
+
+### Submodels 
+- Represents the submodels of the furniture. This is used to create multi-block furniture. This can be any number of submodels. The submodels are defined as follows:
+```yaml
+- offset:
+    x: <offset x>
+    y: <offset y>
+    z: <offset z>
+  model_data: <submodel model data>
+```
+
+`offset` - Represents the offset of the submodel. This is used to determine where the submodel will be placed relative to the main model. This can be any number.
+
+`model_data` - Represents the custom model data of the submodel. This is used in concordance with the resource pack to determine what model to use for the submodel. This can be any positive non-zero integer, and must be unique from the main model.
+
+### Overrides
+- Represents the overrides of the furniture. This is used to override the item that is placed when the furniture is placed, but also the item that is dropped when the furniture is broken. This can be any number of overrides. The overrides are defined as follows:
+```yaml
+block-item:
+    item: <item>
+    model_data: <model data>
+    display: <display name>
+    lore: 
+        - <lore line 1>
+        - <lore line 2>
+        - <lore line 3>
+```
+
+or
+
+```yaml
+drop-item:
+    item: <item>
+    model_data: <model data>
+    display: <display name>
+    lore: 
+        - <lore line 1>
+        - <lore line 2>
+        - <lore line 3>
+```
+
+They use the same format as the furniture, but they are defined as either `block-item` or `drop-item`.
+
+### Functions
+- Represents the functions of the furniture. This is used to define different actions that will be executed when the furniture is placed, broken, or interacted with. This can be any number of functions. The functions are defined as follows:
+```yaml
+functions:
+    <action>:
+        - type: <type>
+          data...: <data> # This is dependent on the type of function you are using.
+```
+
+`<action>` - Represents the action that will trigger the function. This can be either `PLACE`, `BREAK`, `RIGHT_CLICK`, `LEFT_CLICK`, `SHIFT_RIGHT_CLICK`, `SHIFT_LEFT_CLICK`.
+
+`type` - Represents the type of function. Here is a list of all the native functions and their data:
+* COMMAND - Executes a command. The data is as follows:
+```yaml
+data:
+    command: <command>
+```
+* SOUND - Plays a sound. The data is as follows:
+```yaml
+data:
+    sound: <sound>
+    volume: <volume> (optional)
+    pitch: <pitch> (optional)
+```
+* CHAIR - Makes the furniture a chair. Uses either GSit or Sittable. The data is as follows:
+```yaml
+data:
+    y-offset: <y offset> (optional)
+```
+
+It is important to note that developers can create their own functions.
