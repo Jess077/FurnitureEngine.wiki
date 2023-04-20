@@ -9,5 +9,5 @@ If you want a demo configuration and resource pack, you can download them [here]
 
 ### If you're a developer
 If you're a developer, we have a few things for you:
-* [API Documentation](PLACEHOLDER)
-* [Writing Extensions](PLACEHOLDER)
+* [API Documentation](https://github.com/Mira047/FurnitureEngine/wiki/Hooking-into-FurnitureEngine#the-furnituremanager-class)
+* [Writing Custom Functions](https://github.com/Mira047/FurnitureEngine/wiki/Hooking-into-FurnitureEngine)
