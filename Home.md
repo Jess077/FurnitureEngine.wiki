@@ -7,7 +7,7 @@ FurnitureEngine is a plugin for Minecraft: Java Edition that allows you to creat
 
 If you want a demo configuration and resource pack, you can download them [here](PLACEHOLDER).
 
-### If you're a developer:
+### If you're a developer
 If you're a developer, we have a few things for you:
 * [API Documentation](PLACEHOLDER)
 * [Writing Extensions](PLACEHOLDER)
