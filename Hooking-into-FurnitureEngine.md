@@ -1,43 +1,47 @@
-### The FurnitureAPI Class.
-#### Accessing The Class
-The `FurnitureAPI` contains most of the things you would need for plugin development, and you can access it in the simplest way possible:
+### The FurnitureManager class
+The `FurnitureManager` class contains the following methods:
 ```java
-FurnitureAPI fapi = new FurnitureAPI();
-```
-#### API Methods
-The `FurnitureAPI` contains the following methods:
-```java
-// Places down furniture at a location (Having the id "id" and a rotation).
-void PlaceFurniture(String id, Location blockLocation, Rotation rotation);
+Furniture getFurniture(String id);
 ```
 ```java
-// Destroys furniture at a location.
-void BreakFurniture(Location blockLocation);
+List<Furniture> getFurniture();
 ```
 ```java
-// Simulates a player right clicking on a (Furniture) block.
-void SimulateInteraction(Player player, Location blockLocation);
+List<String> getIds();
 ```
 ```java
-// Gives a player furniture items.
-void GiveFurniture(String id,Player player, int amount);
+Furniture isFurniture(Location location);
+```
+
+### The Furniture class
+The `Furniture` class contains many methods, but the most important ones are:
+```java
+boolean place(@NotNull Player player, EquipmentSlot hand, @NotNull Location location);
 ```
 ```java
-// Checks if there is furniture at the given location. Returns it's id or null.
-String CheckForFurniture(Location blockLocation);
+boolean breakFurniture(@NotNull Player player, @NotNull Location location)
+```java
+boolean callFunction(FunctionType type, Location clickedLocation, Player interactingPlayer)
 ```
+
 ### Plugin Events
-The `me.mira.furnitureengine.events` package has a couple of events you can listen to. Those are:
+The plugin has the following events you can listen to:
+```java
+FurniturePlaceEvent(Furniture furniture, Player interactingPlayer, Location furnitureLocation)
+```
+```java
+FurnitureBreakEvent(Furniture furniture, Player interactingPlayer, Location furnitureLocation)
+```
+```java
+FurnitureInteractEvent(Player interactingPlayer, Action action, Location furnitureLocation, BlockFace blockFace)
+```
 
+### Creating custom functions
+You can create custom functions by implementing the `Function` interface. The interface contains the following method:
 ```java
-FurniturePlaceEvent(Player interactingPlayer, Location furnitureLocation)
-```
-```java
-FurnitureBreakEvent(Player interactingPlayer, Location furnitureLocation)
-```
-```java
-FurnitureInteractEvent(Player interactingPlayer, Location furnitureLocation)
-```
-These should be self-explanatory, as such `FurniturePlaceEvent` gets triggered when furniture gets placed, `FurnitureBreakEvent` gets triggered when furniture gets broken, and `FurnitureInteractEvent` gets triggered when a player right-clicks on furniture.
+String getType();
 
-For the place and break events, they will also get triggered if furniture is placed or broken with the FurnitureAPI, but the interactingPlayer will be null.
+void execute(HashMap<String, Object> args) throws IllegalArgumentException;
+```
+
+After you write your custom function, you can register it by using the `FurnitureManager#register(Function function)` method.
