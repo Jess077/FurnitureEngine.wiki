@@ -152,6 +152,12 @@ data:
     y-offset: <y offset> (optional)
 ```
 
+* SWING_ARM - Swings either the hand or the offhand of the player. Keep in mind that actions like sitting may or may not do this already automatically.
+```yaml
+data:
+    arm: left/right
+```
+
 It is important to note that developers can create their own functions.
 
 ## Colorable Furniture
