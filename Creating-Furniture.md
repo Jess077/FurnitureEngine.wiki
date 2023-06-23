@@ -120,6 +120,12 @@ drop-item:
         - <lore line 3>
 ```
 
+You can also drop another furniture item:
+```yaml
+drop-item:
+    furniture: <id to other furniture>
+```
+
 They use the same format as the furniture, but they are defined as either `block-item` or `drop-item`.
 
 ### Functions
