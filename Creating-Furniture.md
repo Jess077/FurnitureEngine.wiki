@@ -123,42 +123,7 @@ drop-item:
 They use the same format as the furniture, but they are defined as either `block-item` or `drop-item`.
 
 ### Functions
-- Represents the functions of the furniture. This is used to define different actions that will be executed when the furniture is placed, broken, or interacted with. This can be any number of functions. The functions are defined as follows:
-```yaml
-functions:
-    <action>:
-        - type: <type>
-          data...: <data> # This is dependent on the type of function you are using.
-```
-
-`<action>` - Represents the action that will trigger the function. This can be either `PLACE`, `BREAK`, `RIGHT_CLICK`, `LEFT_CLICK`, `SHIFT_RIGHT_CLICK`, `SHIFT_LEFT_CLICK`.
-
-`type` - Represents the type of function. Here is a list of all the native functions and their data:
-* COMMAND - Executes a command. The data is as follows:
-```yaml
-data:
-    command: <command>
-```
-* SOUND - Plays a sound. The data is as follows:
-```yaml
-data:
-    sound: <sound>
-    volume: <volume> (optional)
-    pitch: <pitch> (optional)
-```
-* CHAIR - Makes the furniture a chair. Uses either GSit or Sittable. The data is as follows:
-```yaml
-data:
-    y-offset: <y offset> (optional)
-```
-
-* SWING_ARM - Swings either the hand or the offhand of the player. Keep in mind that actions like sitting may or may not do this already automatically.
-```yaml
-data:
-    arm: left/right
-```
-
-It is important to note that developers can create their own functions.
+Information can be found on the [Functions](https://github.com/Mira047/FurnitureEngine/wiki/Functions) page.
 
 ## Colorable Furniture
 Looking for colorable furniture? Well, you can do that too! Simply set the type of the furniture to `TIPPED_ARROW`, and it will support custom hex colors. It's that simple!
