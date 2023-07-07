@@ -78,3 +78,14 @@ functions:
         - type: SWING_ARM
           arm: right
 ```
+
+## REPLACE
+Replaces the current furniture with another furniture block. The pivot point is the origin. Contains the `furniture` field which takes the id of the enw furniture.
+
+Example:
+```yml
+functions:
+    RIGHT_CLICK:
+        - type: REPLACE
+          furniture: 'curtains_open'
+```
