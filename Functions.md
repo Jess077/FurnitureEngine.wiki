@@ -80,7 +80,7 @@ functions:
 ```
 
 ## REPLACE
-Replaces the current furniture with another furniture block. The pivot point is the origin. Contains the `new` field which takes the id of the enw furniture.
+Replaces the current furniture with another furniture block. The pivot point is the origin and it will inherit the rotation. Contains the `new` field which takes the id of the enw furniture.
 
 Example:
 ```yml
